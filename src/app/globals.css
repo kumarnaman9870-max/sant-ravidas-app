@@ -2800,3 +2800,708 @@ html {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ============================================================
+   EVENTS SECTION STYLES
+   ============================================================ */
+
+/* ── Events Section ─────────────────────────────────────────── */
+.sr-events {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+/* Divider above events */
+.sr-events__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194, 65, 12, 0.12), rgba(184, 134, 11, 0.12), transparent);
+  margin-bottom: 3rem;
+}
+
+/* ── Jayanti Featured Card ──────────────────────────────────── */
+.sr-events-jayanti {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 320px;
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 40%, #b8860b 100%);
+  box-shadow: 0 20px 60px rgba(127, 29, 29, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.sr-events-jayanti__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(253, 230, 138, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(194, 65, 12, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.sr-events-jayanti__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.06) 0%, transparent 35%);
+}
+
+.sr-events-jayanti__content {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sr-events-jayanti__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #fde68a;
+  padding: 0.35rem 1rem;
+  background: rgba(253, 230, 138, 0.12);
+  border: 1px solid rgba(253, 230, 138, 0.2);
+  border-radius: 100px;
+  margin-bottom: 1rem;
+  width: fit-content;
+  backdrop-filter: blur(8px);
+}
+
+.sr-events-jayanti__title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.sr-events-jayanti__subtitle {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: rgba(253, 230, 138, 0.9);
+  font-style: italic;
+  margin-bottom: 1.25rem;
+}
+
+.sr-events-jayanti__desc {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 1.5rem;
+}
+
+.sr-events-jayanti__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.sr-events-jayanti__detail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+}
+
+.sr-events-jayanti__detail i {
+  color: #fde68a;
+  font-size: 0.8rem;
+  width: 18px;
+  text-align: center;
+}
+
+.sr-events-jayanti__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-inter), sans-serif;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.sr-events-jayanti__cta:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Jayanti right side decorative panel */
+.sr-events-jayanti__decor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.sr-events-jayanti__decor-icon {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: rgba(253, 230, 138, 0.5);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 80px rgba(253, 230, 138, 0.08);
+}
+
+.sr-events-jayanti__decor-ring {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 230, 138, 0.1);
+  animation: pulseRing 4s ease-in-out infinite;
+}
+
+.sr-events-jayanti__decor-ring--2 {
+  width: 260px;
+  height: 260px;
+  animation-delay: 1.5s;
+  border-color: rgba(253, 230, 138, 0.06);
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+/* ── Calendar + Timeline Grid ───────────────────────────────── */
+.sr-events-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* ── Calendar ──────────────────────────────────────────────── */
+.sr-events-cal {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 1.75rem;
+  overflow: hidden;
+}
+
+.sr-events-cal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sr-events-cal__month {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.sr-events-cal__year {
+  font-size: 0.8rem;
+  color: #a8a29e;
+  font-weight: 500;
+}
+
+.sr-events-cal__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  color: #78716c;
+}
+
+.sr-events-cal__legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c2410c, #ea580c);
+}
+
+.sr-events-cal__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 0.4rem;
+}
+
+.sr-events-cal__wd {
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a8a29e;
+  padding: 0.35rem 0;
+}
+
+.sr-events-cal__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.sr-events-cal__day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #44403c;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.sr-events-cal__day--empty {
+  visibility: hidden;
+}
+
+.sr-events-cal__day--event {
+  background: linear-gradient(135deg, rgba(194, 65, 12, 0.1), rgba(184, 134, 11, 0.08));
+  color: #c2410c;
+  font-weight: 700;
+  cursor: default;
+}
+
+.sr-events-cal__day--event::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c2410c;
+}
+
+.sr-events-cal__day--today {
+  background: linear-gradient(135deg, #7f1d1d, #c2410c);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.3);
+}
+
+.sr-events-cal__day--today::after {
+  background: #fde68a;
+}
+
+/* ── Timeline ──────────────────────────────────────────────── */
+.sr-events-tl {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 1.75rem;
+  overflow: hidden;
+}
+
+.sr-events-tl__header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.sr-events-tl__header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.1), rgba(184, 134, 11, 0.06));
+  color: #7f1d1d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.sr-events-tl__header-title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+/* Timeline items */
+.sr-events-tl__list {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.sr-events-tl__list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(194, 65, 12, 0.2), rgba(184, 134, 11, 0.15), transparent);
+  border-radius: 2px;
+}
+
+.sr-events-tl__item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.sr-events-tl__item:last-child {
+  padding-bottom: 0;
+}
+
+.sr-events-tl__dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #c2410c;
+  background: #fff;
+  z-index: 1;
+}
+
+.sr-events-tl__dot--primary {
+  background: linear-gradient(135deg, #c2410c, #ea580c);
+  border-color: #c2410c;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.sr-events-tl__date {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #b8860b;
+  margin-bottom: 0.25rem;
+}
+
+.sr-events-tl__name {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1c1917;
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.sr-events-tl__desc {
+  font-size: 0.82rem;
+  color: #78716c;
+  line-height: 1.55;
+}
+
+.sr-events-tl__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: #a8a29e;
+  margin-top: 0.35rem;
+}
+
+.sr-events-tl__time i {
+  font-size: 0.65rem;
+}
+
+/* ── Event Cards Grid ───────────────────────────────────────── */
+.sr-events-cards-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.sr-events-cards-label__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.1), rgba(184, 134, 11, 0.06));
+  color: #7f1d1d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.sr-events-cards-label__title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.sr-events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* Event card */
+.sr-ev-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.sr-ev-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-ev-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(194, 65, 12, 0.15);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(194, 65, 12, 0.05);
+}
+
+.sr-ev-card--visible:hover {
+  transform: translateY(-5px);
+}
+
+.sr-ev-card__accent {
+  height: 4px;
+  background: linear-gradient(90deg, #7f1d1d, #c2410c, #b8860b);
+}
+
+.sr-ev-card__body {
+  padding: 1.5rem;
+}
+
+.sr-ev-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.sr-ev-card__date-box {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.08), rgba(194, 65, 12, 0.05));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(194, 65, 12, 0.1);
+}
+
+.sr-ev-card__date-num {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #c2410c;
+  line-height: 1;
+}
+
+.sr-ev-card__date-mon {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b8860b;
+  margin-top: 1px;
+}
+
+.sr-ev-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sr-ev-card__type {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #b8860b;
+  padding: 0.15rem 0.5rem;
+  background: rgba(184, 134, 11, 0.08);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+.sr-ev-card__name {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1c1917;
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+.sr-ev-card__desc {
+  font-size: 0.82rem;
+  color: #78716c;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sr-ev-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.sr-ev-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sr-ev-card__loc,
+.sr-ev-card__time {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: #a8a29e;
+}
+
+.sr-ev-card__loc i,
+.sr-ev-card__time i {
+  font-size: 0.68rem;
+  color: #b8860b;
+}
+
+.sr-ev-card__rsvp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #c2410c, #ea580c);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: var(--font-inter), sans-serif;
+  box-shadow: 0 3px 12px rgba(194, 65, 12, 0.2);
+}
+
+.sr-ev-card__rsvp:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(194, 65, 12, 0.3);
+}
+
+/* ── Events Responsive ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  .sr-events {
+    padding: 1.5rem 1.25rem 5rem;
+  }
+
+  .sr-events-jayanti {
+    min-height: auto;
+  }
+
+  .sr-events-jayanti__content {
+    padding: 2rem 1.5rem 2rem;
+  }
+
+  .sr-events-jayanti__decor {
+    display: none;
+  }
+
+  .sr-events-jayanti__decor-icon {
+    width: 100px;
+    height: 100px;
+    font-size: 2.2rem;
+  }
+
+  .sr-events-cal,
+  .sr-events-tl {
+    padding: 1.25rem;
+  }
+
+  .sr-ev-card:hover {
+    transform: none;
+  }
+
+  .sr-ev-card__body {
+    padding: 1.25rem;
+  }
+
+  .sr-ev-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sr-events {
+    padding: 2rem 2rem 6rem;
+  }
+
+  .sr-events-layout {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .sr-events-jayanti {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .sr-events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sr-events-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
