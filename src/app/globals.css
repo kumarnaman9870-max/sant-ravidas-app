@@ -943,3 +943,598 @@ html {
     padding: 6rem 2rem 4rem;
   }
 }
+
+
+/* ============================================================
+   BIOGRAPHY PAGE STYLES
+   ============================================================ */
+
+/* ── Biography hero (shorter than home) ───────────────────── */
+.sr-bio-hero {
+  position: relative;
+  z-index: 1;
+  padding: 9rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.sr-bio-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #b8860b;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 1rem;
+  background: rgba(184, 134, 11, 0.08);
+  border-radius: 100px;
+  opacity: 0;
+  animation: fadeSlideUp 0.7s 0.15s ease forwards;
+}
+
+.sr-bio-hero__heading {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
+  font-weight: 700;
+  color: #1c1917;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 700px;
+  margin: 0 auto 1.25rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.7s 0.3s ease forwards;
+}
+
+.sr-bio-hero__heading em {
+  font-style: normal;
+  background: linear-gradient(135deg, #c2410c, #b8860b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sr-bio-hero__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  color: #78716c;
+  font-size: 0.9rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.7s 0.45s ease forwards;
+}
+
+.sr-bio-hero__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sr-bio-hero__meta-item i {
+  color: #c2410c;
+  font-size: 0.8rem;
+}
+
+.sr-bio-hero__divider {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, #c2410c, #b8860b);
+  margin: 2rem auto 0;
+  border-radius: 2px;
+  opacity: 0;
+  animation: fadeSlideUp 0.7s 0.55s ease forwards;
+}
+
+/* ── Section wrapper (reusable) ───────────────────────────── */
+.sr-section {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 1.5rem;
+}
+
+.sr-section--wide {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sr-section--narrow {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ── Life Journey prose ───────────────────────────────────── */
+.sr-journey {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 1.5rem 5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sr-journey__intro {
+  font-size: clamp(1.05rem, 2.5vw, 1.18rem);
+  color: #44403c;
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.sr-journey__intro strong {
+  color: #1c1917;
+  font-weight: 600;
+}
+
+.sr-journey__chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.sr-chapter {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.sr-chapter--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-chapter__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #c2410c;
+  margin-bottom: 0.75rem;
+}
+
+.sr-chapter__label i {
+  font-size: 0.65rem;
+}
+
+.sr-chapter__heading {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  font-weight: 700;
+  color: #1c1917;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.sr-chapter__text {
+  color: #57534e;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.sr-chapter__text p + p {
+  margin-top: 1rem;
+}
+
+/* Glass card for quote within chapters */
+.sr-chapter__quote-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin-top: 1.5rem;
+  position: relative;
+  border-left: 3px solid #b8860b;
+}
+
+.sr-chapter__quote-card blockquote {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.05rem;
+  color: #292524;
+  line-height: 1.7;
+  font-style: italic;
+  margin: 0;
+}
+
+.sr-chapter__quote-card cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-style: normal;
+  color: #a8a29e;
+  font-weight: 500;
+}
+
+/* ── Timeline ─────────────────────────────────────────────── */
+.sr-timeline {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 1.5rem 5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sr-timeline__line {
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(194, 65, 12, 0.15),
+    rgba(184, 134, 11, 0.25),
+    rgba(194, 65, 12, 0.1)
+  );
+}
+
+@media (min-width: 768px) {
+  .sr-timeline__line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.sr-timeline__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+/* Single timeline entry */
+.sr-tl {
+  position: relative;
+  padding-left: 3rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-tl {
+    width: 50%;
+    padding-left: 0;
+    padding-bottom: 2.5rem;
+  }
+
+  .sr-tl--left {
+    padding-right: 3rem;
+    text-align: right;
+  }
+
+  .sr-tl--right {
+    margin-left: 50%;
+    padding-left: 3rem;
+  }
+}
+
+/* Timeline dot */
+.sr-tl__dot {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.3rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #c2410c;
+  z-index: 2;
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.1);
+}
+
+@media (min-width: 768px) {
+  .sr-tl__dot {
+    left: auto;
+    right: -7px;
+  }
+
+  .sr-tl--left .sr-tl__dot {
+    right: auto;
+    left: -7px;
+  }
+}
+
+/* Timeline card */
+.sr-tl__card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.sr-tl__card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-tl__card:hover {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(194, 65, 12, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  transform: translateY(-3px);
+}
+
+.sr-tl__year {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #b8860b;
+  margin-bottom: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(184, 134, 11, 0.08);
+  border-radius: 6px;
+}
+
+.sr-tl__title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1917;
+  margin-bottom: 0.4rem;
+}
+
+.sr-tl__desc {
+  color: #78716c;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* ── Teachings Section ────────────────────────────────────── */
+.sr-teachings {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sr-teachings__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .sr-teachings__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sr-teachings__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sr-teach-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  padding: 1.75rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.sr-teach-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-teach-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(194, 65, 12, 0.15);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.05);
+}
+
+.sr-teach-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 1.1rem;
+  background: linear-gradient(135deg, rgba(194, 65, 12, 0.1), rgba(184, 134, 11, 0.06));
+  color: #c2410c;
+}
+
+.sr-teach-card__title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1c1917;
+  margin-bottom: 0.6rem;
+}
+
+.sr-teach-card__text {
+  color: #78716c;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.sr-teach-card__quote {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-style: italic;
+  color: #57534e;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* ── Important Events ─────────────────────────────────────── */
+.sr-events {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 1.5rem 5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sr-events__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.sr-event-card {
+  display: flex;
+  gap: 1.25rem;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.sr-event-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-event-card:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(194, 65, 12, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  transform: translateX(6px);
+}
+
+.sr-event-card__num {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c2410c, #b8860b);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.sr-event-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sr-event-card__title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1917;
+  margin-bottom: 0.4rem;
+}
+
+.sr-event-card__desc {
+  color: #78716c;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* ── Legacy banner ────────────────────────────────────────── */
+.sr-legacy {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 1.5rem 5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sr-legacy__card {
+  background: linear-gradient(
+    135deg,
+    rgba(127, 29, 29, 0.06),
+    rgba(194, 65, 12, 0.05),
+    rgba(184, 134, 11, 0.06)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(194, 65, 12, 0.1);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.sr-legacy__card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.sr-legacy__heading {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: #1c1917;
+  margin-bottom: 1rem;
+}
+
+.sr-legacy__text {
+  color: #57534e;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Biography responsive ─────────────────────────────────── */
+@media (max-width: 767px) {
+  .sr-timeline__line {
+    left: 1.25rem;
+  }
+
+  .sr-bio-hero {
+    padding: 8rem 1.25rem 3rem;
+  }
+
+  .sr-event-card:hover {
+    transform: none;
+  }
+
+  .sr-teach-card:hover {
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .sr-bio-hero {
+    padding: 9rem 2rem 4.5rem;
+  }
+
+  .sr-legacy__card {
+    padding: 3.5rem 3rem;
+  }
+}

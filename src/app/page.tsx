@@ -101,7 +101,7 @@ export default function Home() {
           {/* Desktop nav links */}
           <ul className="sr-nav-links">
             <li><a href="#" className="active">Home</a></li>
-            <li><a href="#features">Biography</a></li>
+            <li><a href="/biography">Biography</a></li>
             <li><a href="#features">Bhajans</a></li>
             <li><a href="#daily-quote">Quotes</a></li>
             <li><a href="#features">Wallpapers</a></li>
@@ -130,7 +130,7 @@ export default function Home() {
         onClick={closeMenu}
       >
         <a href="#" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Home</a>
-        <a href="#features" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Biography</a>
+        <a href="/biography" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Biography</a>
         <a href="#features" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Bhajans</a>
         <a href="#daily-quote" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Quotes</a>
         <a href="#features" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Wallpapers</a>
