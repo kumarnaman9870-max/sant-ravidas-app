@@ -1,43 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useCallback } from "react";
+import Shell from "@/components/Shell";
 
 /* ================================================================
    SANT RAVIDAS JI — Biography Page
-   Full life story, timeline, teachings, and important events.
    ================================================================ */
 
 export default function BiographyPage() {
-  /* ── State ──────────────────────────────────────────────── */
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
   const tlCardRefs = useRef<(HTMLElement | null)[]>([]);
   const teachRefs = useRef<(HTMLElement | null)[]>([]);
   const eventRefs = useRef<(HTMLElement | null)[]>([]);
-
-  /* ── Body scroll lock ───────────────────────────────────── */
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
-  /* ── Navbar scroll ──────────────────────────────────────── */
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  /* ── Escape closes menu ─────────────────────────────────── */
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
 
   /* ── Intersection Observer — generic factory ────────────── */
   useEffect(() => {
@@ -87,60 +61,11 @@ export default function BiographyPage() {
     []
   );
 
-  const closeMenu = () => setMenuOpen(false);
-
   /* ================================================================
      RENDER
      ================================================================ */
   return (
-    <div className="sr-page">
-      {/* Background orbs */}
-      <div className="sr-bg-orb sr-bg-orb--1" aria-hidden="true" />
-      <div className="sr-bg-orb sr-bg-orb--2" aria-hidden="true" />
-      <div className="sr-bg-orb sr-bg-orb--3" aria-hidden="true" />
-
-      {/* ══════════════════════════════════════════════════════
-          NAVBAR
-          ══════════════════════════════════════════════════════ */}
-      <nav className={`sr-navbar ${scrolled ? "sr-navbar--scrolled" : ""}`}>
-        <div className="sr-navbar__inner">
-          <a href="/" className="sr-logo" aria-label="Sant Ravidas Ji Home">
-            <div className="sr-logo__icon"><i className="fa-solid fa-om" /></div>
-            <div className="sr-logo__text">Sant <span>Ravidas</span> Ji</div>
-          </a>
-          <ul className="sr-nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/biography" className="active">Biography</a></li>
-            <li><a href="/">Bhajans</a></li>
-            <li><a href="/">Quotes</a></li>
-            <li><a href="/">Wallpapers</a></li>
-          </ul>
-          <button
-            className={`sr-hamburger ${menuOpen ? "sr-hamburger--open" : ""}`}
-            onClick={() => setMenuOpen((p) => !p)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            <span /><span /><span />
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      <div
-        className={`sr-mobile-menu ${menuOpen ? "sr-mobile-menu--open" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Navigation menu"
-        onClick={closeMenu}
-      >
-        <a href="/" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Home</a>
-        <a href="/biography" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Biography</a>
-        <a href="/" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Bhajans</a>
-        <a href="/" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Quotes</a>
-        <a href="/" onClick={(e) => { e.stopPropagation(); closeMenu(); }}>Wallpapers</a>
-      </div>
-
+    <Shell activePage="Biography">
       <main>
         {/* ════════════════════════════════════════════════════
             BIOGRAPHY HERO
@@ -848,39 +773,6 @@ export default function BiographyPage() {
           </div>
         </section>
       </main>
-
-      {/* ══════════════════════════════════════════════════════
-          FOOTER
-          ══════════════════════════════════════════════════════ */}
-      <footer className="sr-footer">
-        <div className="sr-footer__inner">
-          <div className="sr-footer__brand">
-            <div className="sr-footer__brand-icon">
-              <i className="fa-solid fa-om" />
-            </div>
-            <div className="sr-footer__brand-text">
-              Sant <span>Ravidas</span> Ji
-            </div>
-          </div>
-          <p className="sr-footer__copy">
-            &copy; {new Date().getFullYear()} Sant Ravidas Ji. Built with devotion.
-          </p>
-          <div className="sr-footer__socials">
-            <a href="#" className="sr-footer__social-link" aria-label="YouTube">
-              <i className="fa-brands fa-youtube" />
-            </a>
-            <a href="#" className="sr-footer__social-link" aria-label="Instagram">
-              <i className="fa-brands fa-instagram" />
-            </a>
-            <a href="#" className="sr-footer__social-link" aria-label="Facebook">
-              <i className="fa-brands fa-facebook-f" />
-            </a>
-            <a href="#" className="sr-footer__social-link" aria-label="Twitter / X">
-              <i className="fa-brands fa-x-twitter" />
-            </a>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </Shell>
   );
 }
