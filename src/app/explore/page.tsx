@@ -14,6 +14,7 @@ const CARDS = [
   { href: "/wallpapers", icon: "fa-solid fa-image", iconCls: "sr-card__icon--wallpaper", title: "Wallpapers", desc: "Premium spiritual art for your screen." },
   { href: "/quotes", icon: "fa-solid fa-quote-left", iconCls: "sr-card__icon--quotes", title: "Quotes", desc: "Timeless wisdom from Guru Granth Sahib." },
   { href: "/events", icon: "fa-solid fa-calendar-days", iconCls: "sr-card__icon--events", title: "Events", desc: "Celebrations honouring the saint's legacy." },
+  { href: "/status", icon: "fa-solid fa-film", iconCls: "sr-card__icon--bio", title: "Status", desc: "Devotional video clips to share." },
 ] as const;
 
 export default function ExplorePage() {

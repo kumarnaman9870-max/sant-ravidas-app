@@ -7,24 +7,18 @@ import Shell from "@/components/Shell";
    SANT RAVIDAS JI — WALLPAPERS PAGE
    ================================================================ */
 
-const WALLPAPERS = [
-  { id: 1, name: "Divine Radiance", category: "Spiritual Art", res: "4K", bg: 1, icon: "fa-solid fa-sun" },
-  { id: 2, name: "Golden Temple Glow", category: "Temple", res: "2K", bg: 2, icon: "fa-solid fa-place-of-worship" },
-  { id: 3, name: "Om in Gold Leaf", category: "Calligraphy", res: "4K", bg: 3, icon: "fa-solid fa-om" },
-  { id: 4, name: "Crimson Devotion", category: "Spiritual Art", res: "1080p", bg: 4, icon: "fa-solid fa-heart" },
-  { id: 5, name: "Saffron Dawn", category: "Abstract", res: "4K", bg: 5, icon: "fa-solid fa-palette" },
-  { id: 6, name: "Sacred Ganges", category: "Temple", res: "2K", bg: 6, icon: "fa-solid fa-water" },
-  { id: 7, name: "Eternal Flame", category: "Spiritual Art", res: "4K", bg: 7, icon: "fa-solid fa-fire" },
-  { id: 8, name: "Maroon Reverie", category: "Abstract", res: "1080p", bg: 8, icon: "fa-solid fa-moon" },
-];
-
-const WP_CATS = ["All", "Spiritual Art", "Temple", "Calligraphy", "Abstract"];
+const WALLPAPERS = Array.from({ length: 20 }, (_, i) => ({
+  id: i + 1,
+  src: `/SRJ/wallpaper${i + 1}.jpg`,
+  name: `Wallpaper ${i + 1}`,
+}));
 
 export default function WallpapersPage() {
   const [wpSearch, setWpSearch] = useState("");
-  const [wpCat, setWpCat] = useState("All");
+  const [preview, setPreview] = useState<typeof WALLPAPERS[0] | null>(null);
   const wpCardRefs = useRef<(HTMLElement | null)[]>([]);
 
+  /* ── Fade-in observer ───────────────────────────────────── */
   useEffect(() => {
     const els = wpCardRefs.current.filter(Boolean);
     if (!els.length) return;
@@ -38,16 +32,31 @@ export default function WallpapersPage() {
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [wpSearch, wpCat]);
+  }, [wpSearch]);
 
   const collectWpRef = useCallback((i: number) => (el: HTMLElement | null) => { wpCardRefs.current[i] = el; }, []);
 
+  /* ── Filter ─────────────────────────────────────────────── */
+  const q = wpSearch.toLowerCase().trim();
   const wpShown = WALLPAPERS.filter((w) => {
-    if (wpCat !== "All" && w.category !== wpCat) return false;
-    const q = wpSearch.toLowerCase().trim();
     if (!q) return true;
-    return w.name.toLowerCase().includes(q) || w.category.toLowerCase().includes(q);
+    return w.name.toLowerCase().includes(q);
   });
+
+  /* ── Download ───────────────────────────────────────────── */
+  const handleDownload = (wp: Wallpaper) => {
+    const a = document.createElement("a");
+    a.href = wp.src;
+    a.download = wp.src.split("/").pop() || "wallpaper.jpg";
+    a.click();
+  };
+
+  /* ── Share ──────────────────────────────────────────────── */
+  const handleShare = async (wp: Wallpaper) => {
+    if (navigator.share) {
+      await navigator.share({ title: wp.name, url: wp.src });
+    }
+  };
 
   return (
     <Shell activePage="Wallpapers">
@@ -64,28 +73,19 @@ export default function WallpapersPage() {
           </div>
         </div>
 
-        <div className="sr-wp-cats" role="tablist" aria-label="Filter wallpapers">
-          {WP_CATS.map((cat) => (
-            <button key={cat} className={`sr-wp-cats__pill ${wpCat === cat ? "sr-wp-cats__pill--active" : ""}`} onClick={() => setWpCat(cat)} role="tab" aria-selected={wpCat === cat}>{cat}</button>
-          ))}
-        </div>
-
         {wpShown.length > 0 ? (
           <div className="sr-wp-grid">
             {wpShown.map((w, i) => (
               <div key={w.id} className="sr-wp-card" ref={collectWpRef(i)}>
-                <div className="sr-wp-card__img">
-                  <div className={`sr-wp-card__img-bg sr-wp-bg sr-wp-bg--${w.bg}`} />
+                <div className="sr-wp-card__img" onClick={() => setPreview(w)} role="button" tabIndex={0} aria-label={`Preview ${w.name}`} onKeyDown={(e) => { if (e.key === "Enter") setPreview(w); }}>
+                    <img src={w.src} alt={w.name} className="sr-wp-card__img-el" loading="lazy" />
                   <div className="sr-wp-card__img-overlay" />
-                  <div className="sr-wp-card__img-icon"><i className={w.icon} /></div>
-                  <div className="sr-wp-card__res">{w.res}</div>
                 </div>
                 <div className="sr-wp-card__body">
                   <h3 className="sr-wp-card__name">{w.name}</h3>
-                  <div className="sr-wp-card__cat">{w.category}</div>
                   <div className="sr-wp-card__actions">
-                    <button className="sr-wp-card__btn sr-wp-card__btn--dl" aria-label={`Download ${w.name}`}><i className="fa-solid fa-download" /> Download</button>
-                    <button className="sr-wp-card__btn sr-wp-card__btn--share" aria-label={`Share ${w.name}`}><i className="fa-solid fa-share-nodes" /> Share</button>
+                    <button className="sr-wp-card__btn sr-wp-card__btn--dl" onClick={() => handleDownload(w)} aria-label={`Download ${w.name}`}><i className="fa-solid fa-download" /> Download</button>
+                    <button className="sr-wp-card__btn sr-wp-card__btn--share" onClick={() => handleShare(w)} aria-label={`Share ${w.name}`}><i className="fa-solid fa-share-nodes" /> Share</button>
                   </div>
                 </div>
               </div>
@@ -95,10 +95,27 @@ export default function WallpapersPage() {
           <div className="sr-bhajans-empty">
             <div className="sr-bhajans-empty__icon"><i className="fa-solid fa-image" /></div>
             <h3 className="sr-bhajans-empty__title">No wallpapers found</h3>
-            <p className="sr-bhajans-empty__text">Try a different search or category.</p>
+            <p className="sr-bhajans-empty__text">Try a different search.</p>
           </div>
         )}
       </section>
+
+      {/* ── Full-screen preview overlay ─────────────────────── */}
+      {preview && (
+        <div className="sr-wp-preview" onClick={() => setPreview(null)} role="dialog" aria-modal="true" aria-label="Wallpaper preview">
+          <div className="sr-wp-preview__inner" onClick={(e) => e.stopPropagation()}>
+            <button className="sr-wp-preview__close" onClick={() => setPreview(null)} aria-label="Close preview"><i className="fa-solid fa-xmark" /></button>
+            <img src={preview.src} alt={preview.name} className="sr-wp-preview__img" />
+            <div className="sr-wp-preview__footer">
+              <span className="sr-wp-preview__name">{preview.name}</span>
+              <div className="sr-wp-preview__actions">
+                <button className="sr-wp-card__btn sr-wp-card__btn--dl" onClick={() => handleDownload(preview)}><i className="fa-solid fa-download" /> Download</button>
+                <button className="sr-wp-card__btn sr-wp-card__btn--share" onClick={() => handleShare(preview)}><i className="fa-solid fa-share-nodes" /> Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </Shell>
   );
 }

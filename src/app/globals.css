@@ -3993,3 +3993,218 @@ html {
     max-width: none;
   }
 }
+
+/* ============================================================
+   WALLPAPER PREVIEW OVERLAY
+   ============================================================ */
+.sr-wp-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.sr-wp-preview__inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+.sr-wp-preview__close {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  z-index: 2;
+}
+
+.sr-wp-preview__close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sr-wp-preview__img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.sr-wp-preview__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1.25rem;
+  gap: 1rem;
+}
+
+.sr-wp-preview__name {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sr-wp-preview__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ── Wallpaper card image (real img) ────────────────────── */
+.sr-wp-card__img-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============================================================
+   STATUS PAGE
+   ============================================================ */
+.sr-status-section {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sr-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.sr-status-card {
+ background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sr-status-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+.sr-status-card__video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(135deg, #1c1917, #292524);
+  cursor: pointer;
+}
+
+.sr-status-card__video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sr-status-card__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  color: #fff;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.sr-status-card__play:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.sr-status-card__body {
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sr-status-card__creator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #44403c;
+}
+
+.sr-status-card__creator i {
+  color: #c2410c;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .sr-status-section {
+    padding: 0 1.25rem 4rem;
+  }
+
+  .sr-status-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+/* ============================================================
+   QUOTES PAGE — Card footer with actions
+   ============================================================ */
+.sr-quote-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.sr-quote-card__footer cite {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: #a8a29e;
+  font-weight: 500;
+}
+
+.sr-quote-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
