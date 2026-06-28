@@ -3505,3 +3505,113 @@ html {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ============================================================
+   HERO IMAGE
+   ============================================================ */
+
+/* Container */
+.sr-hero__image-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 260px;
+  opacity: 0;
+  animation: heroImageFadeIn 1.2s 0.5s ease forwards;
+}
+
+/* Golden glow behind image */
+.sr-hero__image-glow {
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 134, 11, 0.22) 0%, rgba(184, 134, 11, 0.06) 45%, transparent 70%);
+  z-index: 0;
+  animation: heroGlowPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Image itself */
+.sr-hero__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+  animation: heroFloat 6s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+/* Fade-in on load */
+@keyframes heroImageFadeIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Slow floating up-down */
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* Glow pulse */
+@keyframes heroGlowPulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.06); }
+}
+
+/* ── Desktop: two-column hero (769px+) ──────────────────── */
+@media (min-width: 769px) {
+  .sr-hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .sr-hero__content {
+    max-width: 560px;
+    flex: 1;
+  }
+
+  .sr-hero__quote {
+    margin: 0 0 2.5rem;
+    padding: 0;
+  }
+
+  .sr-hero__quote::before {
+    left: -0.5rem;
+  }
+
+  .sr-hero__buttons {
+    justify-content: flex-start;
+  }
+
+  .sr-hero__image-wrap {
+    width: 340px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sr-hero__image-wrap {
+    width: 400px;
+  }
+}
+
+/* ── Mobile: image below text ────────────────────────────── */
+@media (max-width: 768px) {
+  .sr-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sr-hero__image-wrap {
+    margin-top: 2.5rem;
+    width: 220px;
+  }
+
+  .sr-hero__buttons {
+    justify-content: center;
+  }
+}

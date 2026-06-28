@@ -138,6 +138,17 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+        <div className="sr-hero__image-wrap" aria-hidden="true">
+          <div className="sr-hero__image-glow" />
+          <img
+            src="/hero.png"
+            alt="Sant Ravidas Ji"
+            className="sr-hero__img"
+            width={420}
+            height={560}
+            fetchPriority="high"
+          />
+        </div>
       </section>
 
       {/* ════════════════════════════════════════════════════
