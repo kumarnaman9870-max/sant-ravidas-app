@@ -62,7 +62,7 @@ export default function Shell({
       <nav className={`sr-navbar ${scrolled ? "sr-navbar--scrolled" : ""}`}>
         <div className="sr-navbar__inner">
           <Link href="/" className="sr-logo" aria-label="Sant Ravidas Ji Home">
-            <div className="sr-logo__icon"><i className="fa-solid fa-om" /></div>
+            <div className="sr-logo__icon"><span style={{ fontFamily: '"Noto Sans Gurmukhi", sans-serif', fontSize: '0.82rem', lineHeight: 1 }}>ਹਰੀ</span></div>
             <div className="sr-logo__text">Sant <span>Ravidas</span> Ji</div>
           </Link>
 
