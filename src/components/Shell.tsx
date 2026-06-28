@@ -10,6 +10,7 @@ import Link from "next/link";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
+  { label: "Explore", href: "/explore" },
   { label: "Biography", href: "/biography" },
   { label: "Bhajans", href: "/bhajans" },
   { label: "Quotes", href: "/quotes" },
