@@ -648,6 +648,11 @@ html {
   color: #b45309;
 }
 
+.sr-card__icon--events {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.12), rgba(120, 53, 15, 0.05));
+  color: #78350f;
+}
+
 .sr-card__title {
   font-family: var(--font-playfair), "Georgia", serif;
   font-size: 1.25rem;
@@ -663,19 +668,26 @@ html {
   flex: 1;
 }
 
-.sr-card__arrow {
+.sr-card__view-all {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   color: #c2410c;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   margin-top: 1.25rem;
-  transition: gap 0.3s ease;
+  padding: 0.5rem 1.15rem;
+  border-radius: 10px;
+  background: rgba(194, 65, 12, 0.06);
+  border: 1px solid rgba(194, 65, 12, 0.1);
+  transition: all 0.3s ease;
+  width: fit-content;
 }
 
-.sr-card:hover .sr-card__arrow {
+.sr-card:hover .sr-card__view-all {
   gap: 0.7rem;
+  background: rgba(194, 65, 12, 0.1);
+  border-color: rgba(194, 65, 12, 0.2);
 }
 
 /* ── Daily Quote Section ──────────────────────────────────── */
@@ -935,7 +947,7 @@ html {
 /* ── Responsive — Large screens ───────────────────────────── */
 @media (min-width: 1024px) {
   .sr-features__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
 
@@ -3613,5 +3625,108 @@ html {
 
   .sr-hero__buttons {
     justify-content: center;
+  }
+}
+
+/* ============================================================
+   EVENTS PAGE HEADER
+   ============================================================ */
+.sr-ev-page-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 8rem 1.5rem 2.5rem;
+}
+
+.sr-ev-page-header__ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.2s ease forwards;
+}
+
+.sr-ev-page-header__ornament-icon {
+  color: #b8860b;
+  font-size: 0.8rem;
+}
+
+.sr-ev-page-header__title {
+  font-family: var(--font-playfair), "Georgia", serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #1c1917;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.35s ease forwards;
+}
+
+.sr-ev-page-header__subtitle {
+  color: #78716c;
+  font-size: 1rem;
+  max-width: 480px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.5s ease forwards;
+}
+
+@media (max-width: 768px) {
+  .sr-ev-page-header {
+    padding: 7rem 1.25rem 1.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .sr-ev-page-header {
+    padding: 8rem 2rem 3rem;
+  }
+}
+
+/* ============================================================
+   MOBILE IMPROVEMENTS
+   ============================================================ */
+@media (max-width: 768px) {
+  .sr-hero {
+    min-height: auto;
+    padding: 6.5rem 1.25rem 2rem;
+  }
+
+  .sr-features {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .sr-features__grid {
+    gap: 1rem;
+  }
+
+  .sr-card {
+    padding: 1.5rem;
+  }
+
+  .sr-card__icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+  }
+
+  .sr-card__title {
+    font-size: 1.1rem;
+  }
+
+  .sr-card__desc {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .sr-daily-quote {
+    padding: 0 1.25rem 4rem;
+  }
+
+  .sr-daily-quote__card {
+    padding: 2rem 1.5rem;
   }
 }

@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: "Bhajans", href: "/bhajans" },
   { label: "Quotes", href: "/quotes" },
   { label: "Wallpapers", href: "/wallpapers" },
+  { label: "Events", href: "/events" },
 ] as const;
 
 export default function Shell({
