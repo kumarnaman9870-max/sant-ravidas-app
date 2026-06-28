@@ -3730,3 +3730,175 @@ html {
     padding: 2rem 1.5rem;
   }
 }
+
+/* ============================================================
+   HOME PAGE V2 — Centered hero + Explore cards
+   ============================================================ */
+
+/* ── Centered hero modifier (always column, never side-by-side) ── */
+.sr-hero--centered {
+  min-height: auto;
+  padding: 7rem 1.5rem 4rem;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+}
+
+.sr-hero--centered .sr-hero__content {
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Image — centered, slightly larger, always below heading */
+.sr-hero--centered .sr-hero__image-wrap {
+  width: 240px;
+  margin: 1.5rem 0 2rem;
+  opacity: 0;
+  animation: heroImageFadeIn 1.2s 0.5s ease forwards;
+}
+
+/* Quote — max-width, centered */
+.sr-hero--centered .sr-hero__quote {
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+}
+
+/* Introduction text */
+.sr-hero__intro {
+  color: #57534e;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.9s ease forwards;
+}
+
+/* Explore button — centered under intro */
+.sr-hero__explore-btn {
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 1.1s ease forwards;
+}
+
+/* ── Card arrow (replaces View All text) ──────────────────── */
+.sr-card__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(194, 65, 12, 0.06);
+  border: 1px solid rgba(194, 65, 12, 0.1);
+  color: #c2410c;
+  font-size: 0.8rem;
+  margin-top: auto;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sr-card:hover .sr-card__arrow {
+  gap: 0.5rem;
+  background: rgba(194, 65, 12, 0.12);
+  border-color: rgba(194, 65, 12, 0.25);
+  transform: translateX(4px);
+}
+
+/* ── Explore cards grid — tighter for 5 items ─────────────── */
+.sr-features__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+/* ── Desktop — override centered hero to stay column ──────── */
+@media (min-width: 769px) {
+  .sr-hero--centered {
+    padding: 7rem 2rem 4rem;
+    max-width: none;
+    margin: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .sr-hero--centered .sr-hero__content {
+    max-width: 580px;
+    flex: none;
+  }
+
+  .sr-hero--centered .sr-hero__quote {
+    margin: 0 auto 1.5rem;
+  }
+
+  .sr-hero--centered .sr-hero__image-wrap {
+    width: 280px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sr-hero--centered .sr-hero__image-wrap {
+    width: 320px;
+  }
+
+  .sr-features__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Make last 2 cards span center on 3-col grid (5 items) */
+  .sr-features__grid > :nth-child(4) {
+    justify-self: end;
+    max-width: calc(50% - 0.75rem);
+  }
+
+  .sr-features__grid > :nth-child(5) {
+    justify-self: start;
+    max-width: calc(50% - 0.75rem);
+  }
+}
+
+/* ── Mobile — reduce hero padding, compact cards ──────────── */
+@media (max-width: 768px) {
+  .sr-hero--centered {
+    padding: 6.5rem 1.25rem 2.5rem;
+  }
+
+  .sr-hero--centered .sr-hero__image-wrap {
+    width: 200px;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .sr-hero--centered .sr-hero__intro {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sr-features {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .sr-features__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* On mobile, last 2 items span full width */
+  .sr-features__grid > :nth-child(4),
+  .sr-features__grid > :nth-child(5) {
+    justify-self: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .sr-hero--centered .sr-hero__image-wrap {
+    width: 170px;
+  }
+
+  .sr-hero__explore-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

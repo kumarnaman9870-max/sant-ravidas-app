@@ -42,3 +42,27 @@ Stage Summary:
 - Events section added with: Upcoming Events heading, Featured Jayanti Card, February 2025 Calendar, Programme Schedule Timeline, 6 Responsive Event Cards
 - All existing code (Hero, Features, Daily Quote, Shell, Bhajans CSS, Wallpapers CSS) untouched
 - Zero lint errors, zero console errors, successful compilation
+---
+Task ID: 2
+Agent: Main
+Task: Restructure home page — centered hero + explore cards
+
+Work Log:
+- Read current page.tsx, globals.css, Shell.tsx, layout.tsx, and all 5 dedicated pages
+- Confirmed dedicated pages (biography, bhajans, wallpapers, quotes, events) already exist with full content
+- Rewrote src/app/page.tsx: new centered hero layout (heading → image → quote → intro → Explore button) + 5 explore cards grid
+- Hero uses `sr-hero--centered` modifier to maintain column layout on all screen sizes
+- Explore button smooth-scrolls to #explore section via `scrollIntoView({ behavior: 'smooth' })`
+- Cards use arrow icon instead of "View All" text, with 1-line descriptions
+- Removed Daily Quote section from home (detail content belongs on dedicated pages)
+- Appended ~160 lines of CSS to globals.css for centered hero, intro text, explore button, card arrow, responsive overrides
+- CSS uses modifier class pattern (.sr-hero--centered) to avoid breaking existing hero styles for potential reuse
+- 5-card grid: 3-col on desktop (last 2 centered), 2-col on tablet, 1-col on mobile
+- ESLint: clean, zero errors
+- Browser verification: desktop and mobile both render correctly, smooth scroll works, card navigation works, zero console errors
+
+Stage Summary:
+- Home page restructured to preview-only layout per user requirements
+- Files modified: src/app/page.tsx (rewritten, ~120 lines), src/app/globals.css (extended)
+- Files NOT modified: Shell.tsx, layout.tsx, biography/page.tsx, bhajans/page.tsx, wallpapers/page.tsx, quotes/page.tsx, events/page.tsx
+- All existing design patterns, colors, fonts, and animations preserved
