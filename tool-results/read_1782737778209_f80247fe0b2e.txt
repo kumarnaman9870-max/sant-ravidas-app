@@ -1,0 +1,778 @@
+     1→"use client";
+     2→
+     3→import { useEffect, useRef, useCallback } from "react";
+     4→import Shell from "@/components/Shell";
+     5→
+     6→/* ================================================================
+     7→   SANT RAVIDAS JI — Biography Page
+     8→   ================================================================ */
+     9→
+    10→export default function BiographyPage() {
+    11→  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+    12→  const tlCardRefs = useRef<(HTMLElement | null)[]>([]);
+    13→  const teachRefs = useRef<(HTMLElement | null)[]>([]);
+    14→  const eventRefs = useRef<(HTMLElement | null)[]>([]);
+    15→
+    16→  /* ── Intersection Observer — generic factory ────────────── */
+    17→  useEffect(() => {
+    18→    const allRefs = [
+    19→      ...chapterRefs.current,
+    20→      ...tlCardRefs.current,
+    21→      ...teachRefs.current,
+    22→      ...eventRefs.current,
+    23→    ].filter(Boolean);
+    24→
+    25→    if (!allRefs.length) return;
+    26→
+    27→    const observer = new IntersectionObserver(
+    28→      (entries) => {
+    29→        entries.forEach((entry) => {
+    30→          if (entry.isIntersecting) {
+    31→            entry.target.classList.add("sr-chapter--visible");
+    32→            entry.target.classList.add("sr-tl__card--visible");
+    33→            entry.target.classList.add("sr-teach-card--visible");
+    34→            entry.target.classList.add("sr-event-card--visible");
+    35→            observer.unobserve(entry.target);
+    36→          }
+    37→        });
+    38→      },
+    39→      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    40→    );
+    41→
+    42→    allRefs.forEach((el) => observer.observe(el));
+    43→    return () => observer.disconnect();
+    44→  }, []);
+    45→
+    46→  /* ── Ref collectors ─────────────────────────────────────── */
+    47→  const chRef = useCallback(
+    48→    (i: number) => (el: HTMLElement | null) => { chapterRefs.current[i] = el; },
+    49→    []
+    50→  );
+    51→  const tlRef = useCallback(
+    52→    (i: number) => (el: HTMLElement | null) => { tlCardRefs.current[i] = el; },
+    53→    []
+    54→  );
+    55→  const tcRef = useCallback(
+    56→    (i: number) => (el: HTMLElement | null) => { teachRefs.current[i] = el; },
+    57→    []
+    58→  );
+    59→  const evRef = useCallback(
+    60→    (i: number) => (el: HTMLElement | null) => { eventRefs.current[i] = el; },
+    61→    []
+    62→  );
+    63→
+    64→  /* ================================================================
+    65→     RENDER
+    66→     ================================================================ */
+    67→  return (
+    68→    <Shell activePage="Biography">
+    69→      <main>
+    70→        {/* ════════════════════════════════════════════════════
+    71→            BIOGRAPHY HERO
+    72→            ════════════════════════════════════════════════════ */}
+    73→        <section className="sr-bio-hero" aria-labelledby="bio-heading">
+    74→          <div className="sr-bio-hero__badge">
+    75→            <i className="fa-solid fa-scroll" />
+    76→            Sacred Biography
+    77→          </div>
+    78→          <h1 id="bio-heading" className="sr-bio-hero__heading">
+    79→            The Life of <em>Sant Ravidas Ji</em>
+    80→          </h1>
+    81→          <div className="sr-bio-hero__meta">
+    82→            <span className="sr-bio-hero__meta-item">
+    83→              <i className="fa-solid fa-calendar" /> Born &asymp; 1377 CE
+    84→            </span>
+    85→            <span className="sr-bio-hero__meta-item">
+    86→              <i className="fa-solid fa-location-dot" /> Varanasi, India
+    87→            </span>
+    88→            <span className="sr-bio-hero__meta-item">
+    89→              <i className="fa-solid fa-feather-pointed" /> Bhakti Saint &amp; Poet
+    90→            </span>
+    91→          </div>
+    92→          <div className="sr-bio-hero__divider" aria-hidden="true" />
+    93→        </section>
+    94→
+    95→        {/* ════════════════════════════════════════════════════
+    96→            LIFE JOURNEY
+    97→            ════════════════════════════════════════════════════ */}
+    98→        <section className="sr-journey" aria-labelledby="journey-heading">
+    99→          <p className="sr-journey__intro">
+   100→            Born in the sacred city of <strong>Varanasi</strong> during the
+   101→            fourteenth century, Sant Ravidas Ji rose from the margins of
+   102→            society to become one of the most revered saints of the
+   103→            <strong> Bhakti movement</strong>. His life is a testament to the
+   104→            truth that devotion knows no caste, no creed, and no boundary.
+   105→          </p>
+   106→
+   107→          <div className="sr-journey__chapters">
+   108→            {/* ── Chapter 1 ──────────────────────────────── */}
+   109→            <article className="sr-chapter" ref={chRef(0)}>
+   110→              <div className="sr-chapter__label">
+   111→                <i className="fa-solid fa-circle" /> Origins
+   112→              </div>
+   113→              <h2 className="sr-chapter__heading">
+   114→                Birth in Seer Govardhanpur
+   115→              </h2>
+   116→              <div className="sr-chapter__text">
+   117→                <p>
+   118→                  Sant Ravidas Ji was born in <strong>Seer Govardhanpur</strong>,
+   119→                  a locality on the southern outskirts of Varanasi (Kashi),
+   120→                  in the household of <strong>Santokh Das</strong> and
+   121→                  <strong> Kalsa Devi</strong>. The family belonged to the
+   122→                  Chamar community, traditionally engaged in leatherwork and
+   123→                  shoe-making. In the rigid social hierarchy of medieval
+   124→                  India, this placed them among the lowest rungs of the
+   125→                  caste system, considered &ldquo;untouchable&rdquo; by the
+   126→                  orthodox establishment.
+   127→                </p>
+   128→                <p>
+   129→                  Yet from his earliest years, young Ravidas displayed an
+   130→                  extraordinary spiritual inclination. While other children
+   131→                  played, he would sit in contemplation, drawn irresistibly
+   132→                  towards the divine. His parents, though poor in material
+   133→                  wealth, recognised the sacred fire that burned within their
+   134→                  son and supported his spiritual pursuits. The lanes of
+   135→                  Varanasi, ringing with temple bells and Vedic chants,
+   136→                  became his first school of devotion.
+   137→                </p>
+   138→              </div>
+   139→              <div className="sr-chapter__quote-card">
+   140→                <blockquote>
+   141→                  &ldquo;I was born in a low caste, but the Lord does not
+   142→                  look at caste. He looks at devotion alone.&rdquo;
+   143→                  <cite>&mdash; Sant Ravidas Ji</cite>
+   144→                </blockquote>
+   145→              </div>
+   146→            </article>
+   147→
+   148→            {/* ── Chapter 2 ──────────────────────────────── */}
+   149→            <article className="sr-chapter" ref={chRef(1)}>
+   150→              <div className="sr-chapter__label">
+   151→                <i className="fa-solid fa-circle" /> Spiritual Awakening
+   152→              </div>
+   153→              <h2 className="sr-chapter__heading">
+   154→                The Path of Nam Simran
+   155→              </h2>
+   156→              <div className="sr-chapter__text">
+   157→                <p>
+   158→                  As Ravidas grew, he embraced the path of
+   159→                  <strong> Nam Simran</strong> &mdash; the constant
+   160→                  remembrance of God&apos;s name. While continuing
+   161→                  his family&apos;s trade of leatherwork (which he considered
+   162→                  honest labour, not a source of shame), he spent every
+   163→                  available moment in meditation, composing hymns, and
+   164→                  singing the praises of the formless divine.
+   165→                </p>
+   166→                <p>
+   167→                  He became a disciple of the great sage
+   168→                  <strong> Ramananda</strong>, who was known for accepting
+   169→                  disciples regardless of caste. Under Ramananda&apos;s
+   170→                  guidance, Ravidas deepened his understanding of
+   171→                  <strong> Nirguna Bhakti</strong> &mdash; devotion to a
+   172→                  formless, omnipresent God rather than to deity
+   173→                  idols. This philosophy became the cornerstone of
+   174→                  his teachings: that the divine is within every
+   175→                  being, and that liberation is attained through
+   176→                  love, not through rituals or birthright.
+   177→                </p>
+   178→              </div>
+   179→            </article>
+   180→
+   181→            {/* ── Chapter 3 ──────────────────────────────── */}
+   182→            <article className="sr-chapter" ref={chRef(2)}>
+   183→              <div className="sr-chapter__label">
+   184→                <i className="fa-solid fa-circle" /> defiance &amp; courage
+   185→              </div>
+   186→              <h2 className="sr-chapter__heading">
+   187→                Challenging the Caste Order
+   188→              </h2>
+   189→              <div className="sr-chapter__text">
+   190→                <p>
+   191→                  Sant Ravidas Ji&apos;s growing influence drew the ire of
+   192→                  the Brahmin orthodoxy of Kashi. They could not accept that
+   193→                  a person born &ldquo;untouchable&rdquo; was attracting
+   194→                  devoted followers from all communities, including Brahmins
+   195→                  and Kshatriyas. The establishment made several attempts to
+   196→                  humiliate, silence, or eliminate him.
+   197→                </p>
+   198→                <p>
+   199→                  In one famous episode, a Brahmin priest invited Ravidas
+   200→                  to a feast but served him food in a separate earthen
+   201→                  vessel &mdash; a deliberate insult. When Ravidas sat
+   202→                  down to eat, the food in every other guest&apos;s plate
+   203→                  mysteriously transformed, while his own simple meal
+   204→                  remained untouched. The Brahmin, realising the
+   205→                  saint&apos;s spiritual power, fell at his feet and
+   206→                  begged forgiveness.
+   207→                </p>
+   208→                <p>
+   209→                  In another instance, the priests complained to the King
+   210→                  of Kashi that Ravidas&apos;s hymns were disturbing
+   211→                  the social order. When summoned to the royal court,
+   212→                  Ravidas answered every challenge with such wisdom
+   213→                  and grace that even the King became his admirer.
+   214→                  These confrontations were not merely personal
+   215→                  victories &mdash; they were blows against the
+   216→                  very foundations of caste-based oppression.
+   217→                </p>
+   218→              </div>
+   219→              <div className="sr-chapter__quote-card">
+   220→                <blockquote>
+   221→                  &ldquo;If God resides only in the high castes, then
+   222→                  let the Brahmins explain why He chose to appear in
+   223→                  the home of a cowherd (Krishna) and a
+   224→                  carpenter&apos;s son (Jesus).&rdquo;
+   225→                  <cite>&mdash; Sant Ravidas Ji</cite>
+   226→                </blockquote>
+   227→              </div>
+   228→            </article>
+   229→
+   230→            {/* ── Chapter 4 ──────────────────────────────── */}
+   231→            <article className="sr-chapter" ref={chRef(3)}>
+   232→              <div className="sr-chapter__label">
+   233→                <i className="fa-solid fa-circle" /> Royal Devotees
+   234→              </div>
+   235→              <h2 className="sr-chapter__heading">
+   236→                The Devotion of Queen Jhali
+   237→              </h2>
+   238→              <div className="sr-chapter__text">
+   239→                <p>
+   240→                  One of the most remarkable chapters in Sant Ravidas Ji&apos;s
+   241→                  life is his relationship with <strong>Queen Jhali</strong>,
+   242→                  the Rajput queen of Chittor (and mother-in-law of the
+   243→                  legendary Mirabai). Drawn by the purity of his teachings,
+   244→                  Queen Jhali became a devoted disciple. She would
+   245→                  travel from Chittor to Varanasi to listen to his
+   246→                  discourses and seek his blessings.
+   247→                </p>
+   248→                <p>
+   249→                  When the King of Chittor discovered that his queen
+   250→                  had accepted a person of &ldquo;lower&rdquo; caste
+   251→                  as her spiritual guide, he was enraged. He sent
+   252→                  his soldiers to arrest Ravidas and bring him to
+   253→                  Chittor in chains. But when Ravidas arrived,
+   254→                  his radiant presence and the depth of his
+   255→                  wisdom so moved the King that he too became a
+   256→                  devotee. The queen built a temple in his honour
+   257→                  at Chittor, which stands to this day as a
+   258→                  testament to his transcendent influence across
+   259→                  all strata of society.
+   260→                </p>
+   261→              </div>
+   262→            </article>
+   263→
+   264→            {/* ── Chapter 5 ──────────────────────────────── */}
+   265→            <article className="sr-chapter" ref={chRef(4)}>
+   266→              <div className="sr-chapter__label">
+   267→                <i className="fa-solid fa-circle" /> Literary Legacy
+   268→              </div>
+   269→              <h2 className="sr-chapter__heading">
+   270→                The Poet of the People
+   271→              </h2>
+   272→              <div className="sr-chapter__text">
+   273→                <p>
+   274→                  Sant Ravidas Ji composed his hymns in
+   275→                  <strong> Sadhukkari</strong>, a vernacular literary
+   276→                  language that blended elements of Hindi, Braj,
+   277→                  Rajasthani, and Punjabi. This was a deliberate
+   278→                  choice &mdash; he wrote in the language of the
+   279→                  common people, not the Sanskrit of the elite.
+   280→                  His poetry was meant to be sung, not merely read,
+   281→                  and it flowed from direct mystical experience
+   282→                  rather than scholarly abstraction.
+   283→                </p>
+   284→                <p>
+   285→                  His collected works are preserved in the
+   286→                  <strong> Panch Vani</strong> (Five Discourses):
+   287→                  <em> Sundar Sringar</em>, <em>Dan Parchai</em>,
+   288→                  <em> Prem Parchai</em>, <em> Shabdi</em>, and
+   289→                  <em> Hathi Parchai</em>. Most significantly,
+   290→                  <strong> forty of his hymns</strong> were
+   291→                  included by Guru Arjan Dev Ji in the
+   292→                  <strong> Guru Granth Sahib</strong>, the eternal
+   293→                  scripture of Sikhism &mdash; an extraordinary
+   294→                  honour that places him among the most exalted
+   295→                  voices in the Sikh canon, alongside Kabir,
+   296→                  Namdev, and the Sikh Gurus themselves.
+   297→                </p>
+   298→              </div>
+   299→            </article>
+   300→
+   301→            {/* ── Chapter 6 ──────────────────────────────── */}
+   302→            <article className="sr-chapter" ref={chRef(5)}>
+   303→              <div className="sr-chapter__label">
+   304→                <i className="fa-solid fa-circle" /> Final Years
+   305→              </div>
+   306→              <h2 className="sr-chapter__heading">
+   307→                Mahasamadhi and Eternal Presence
+   308→              </h2>
+   309→              <div className="sr-chapter__text">
+   310→                <p>
+   311→                  Sant Ravidas Ji spent his final decades in Varanasi,
+   312→                  continuing his simple life of work, worship, and
+   313→                  teaching. He never sought wealth, power, or
+   314→                  institutional authority. Disciples &mdash; from
+   315→                  weavers and potters to queens and kings &mdash;
+   316→                  gathered around him, drawn not by any miracle
+   317→                  but by the transformative power of his words.
+   318→                </p>
+   319→                <p>
+   320→                  He attained <strong>Mahasamadhi</strong> (the
+   321→                  conscious departure from the body) around
+   322→                  <strong> 1520&ndash;1528 CE</strong> in his
+   323→                  beloved Varanasi. His samadhi shrine at
+   324→                  <strong> Seer Govardhanpur</strong> has since
+   325→                  become one of the most important pilgrimage
+   326→                  sites for millions of devotees worldwide.
+   327→                  Every year on <strong>Guru Ravidas Jayanti</strong>
+   328→                  (his birth anniversary), devotees gather in
+   329→                  massive processions, and his birthplace is
+   330→                  decorated with lights and flowers in an
+   331→                  outpouring of love that transcends every
+   332→                  division of caste, class, and nation.
+   333→                </p>
+   334→              </div>
+   335→            </article>
+   336→          </div>
+   337→        </section>
+   338→
+   339→        {/* ════════════════════════════════════════════════════
+   340→            TIMELINE
+   341→            ════════════════════════════════════════════════════ */}
+   342→        <section className="sr-timeline" aria-labelledby="timeline-heading">
+   343→          <div className="sr-section-label sr-fade" ref={chRef(6)}>
+   344→            <div className="sr-section-label__tag">Timeline</div>
+   345→            <h2 id="timeline-heading" className="sr-section-label__title">
+   346→              Key Milestones
+   347→            </h2>
+   348→            <p className="sr-section-label__subtitle">
+   349→              A chronological journey through the life of the great saint.
+   350→            </p>
+   351→          </div>
+   352→
+   353→          <div className="sr-timeline__line" aria-hidden="true" />
+   354→          <div className="sr-timeline__items">
+   355→            {/* Left items */}
+   356→            <div className="sr-tl sr-tl--left">
+   357→              <div className="sr-tl__dot" />
+   358→              <div className="sr-tl__card" ref={tlRef(0)}>
+   359→                <span className="sr-tl__year">Circa 1377 CE</span>
+   360→                <h3 className="sr-tl__title">Birth in Varanasi</h3>
+   361→                <p className="sr-tl__desc">
+   362→                  Born in Seer Govardhanpur, Varanasi, to Santokh Das and
+   363→                  Kalsa Devi of the Chamar community.
+   364→                </p>
+   365→              </div>
+   366→            </div>
+   367→
+   368→            <div className="sr-tl sr-tl--right">
+   369→              <div className="sr-tl__dot" />
+   370→              <div className="sr-tl__card" ref={tlRef(1)}>
+   371→                <span className="sr-tl__year">Circa 1390 CE</span>
+   372→                <h3 className="sr-tl__title">Spiritual Awakening</h3>
+   373→                <p className="sr-tl__desc">
+   374→                  Begins deep meditation and Nam Simran. Shows
+   375→                  extraordinary devotion from childhood, drawing the
+   376→                  attention of local sages.
+   377→                </p>
+   378→              </div>
+   379→            </div>
+   380→
+   381→            <div className="sr-tl sr-tl--left">
+   382→              <div className="sr-tl__dot" />
+   383→              <div className="sr-tl__card" ref={tlRef(2)}>
+   384→                <span className="sr-tl__year">Circa 1400 CE</span>
+   385→                <h3 className="sr-tl__title">Disciple of Ramananda</h3>
+   386→                <p className="sr-tl__desc">
+   387→                  Accepts Sage Ramananda as his Guru. Embraces Nirguna
+   388→                  Bhakti &mdash; devotion to the formless, omnipresent
+   389→                  God.
+   390→                </p>
+   391→              </div>
+   392→            </div>
+   393→
+   394→            <div className="sr-tl sr-tl--right">
+   395→              <div className="sr-tl__dot" />
+   396→              <div className="sr-tl__card" ref={tlRef(3)}>
+   397→                <span className="sr-tl__year">Circa 1420 CE</span>
+   398→                <h3 className="sr-tl__title">Composing Sacred Hymns</h3>
+   399→                <p className="sr-tl__desc">
+   400→                  Begins composing shabads and padas in Sadhukkari. His
+   401→                  hymns spread rapidly across North India through
+   402→                  wandering devotees.
+   403→                </p>
+   404→              </div>
+   405→            </div>
+   406→
+   407→            <div className="sr-tl sr-tl--left">
+   408→              <div className="sr-tl__dot" />
+   409→              <div className="sr-tl__card" ref={tlRef(4)}>
+   410→                <span className="sr-tl__year">Circa 1440 CE</span>
+   411→                <h3 className="sr-tl__title">Queen Jhali Becomes a Disciple</h3>
+   412→                <p className="sr-tl__desc">
+   413→                  The Rajput Queen of Chittor accepts Ravidas Ji as her
+   414→                  spiritual guide, sending shockwaves through the
+   415→                  Rajput royalty.
+   416→                </p>
+   417→              </div>
+   418→            </div>
+   419→
+   420→            <div className="sr-tl sr-tl--right">
+   421→              <div className="sr-tl__dot" />
+   422→              <div className="sr-tl__card" ref={tlRef(5)}>
+   423→                <span className="sr-tl__year">Circa 1460 CE</span>
+   424→                <h3 className="sr-tl__title">Summoned to Royal Court</h3>
+   425→                <p className="sr-tl__desc">
+   426→                  Called before the King of Kashi by jealous Brahmin
+   427→                  priests. His wisdom converts even the King into an
+   428→                  admirer.
+   429→                </p>
+   430→              </div>
+   431→            </div>
+   432→
+   433→            <div className="sr-tl sr-tl--left">
+   434→              <div className="sr-tl__dot" />
+   435→              <div className="sr-tl__card" ref={tlRef(6)}>
+   436→                <span className="sr-tl__year">Circa 1480 CE</span>
+   437→                <h3 className="sr-tl__title">Influence on Guru Nanak</h3>
+   438→                <p className="sr-tl__desc">
+   439→                  His philosophy deeply influences the early Sikh Gurus.
+   440→                  Guru Nanak is believed to have met or studied his
+   441→                  works during his travels.
+   442→                </p>
+   443→              </div>
+   444→            </div>
+   445→
+   446→            <div className="sr-tl sr-tl--right">
+   447→              <div className="sr-tl__dot" />
+   448→              <div className="sr-tl__card" ref={tlRef(7)}>
+   449→                <span className="sr-tl__year">Circa 1500 CE</span>
+   450→                <h3 className="sr-tl__title">Panch Vani Compiled</h3>
+   451→                <p className="sr-tl__desc">
+   452→                  His five major works are compiled as the Panch Vani:
+   453→                  Sundar Sringar, Dan Parchai, Prem Parchai, Shabdi,
+   454→                  and Hathi Parchai.
+   455→                </p>
+   456→              </div>
+   457→            </div>
+   458→
+   459→            <div className="sr-tl sr-tl--left">
+   460→              <div className="sr-tl__dot" />
+   461→              <div className="sr-tl__card" ref={tlRef(8)}>
+   462→                <span className="sr-tl__year">1604 CE</span>
+   463→                <h3 className="sr-tl__title">Enshrined in Guru Granth Sahib</h3>
+   464→                <p className="sr-tl__desc">
+   465→                  Guru Arjan Dev Ji includes 40 of Ravidas Ji&apos;s
+   466→                  hymns in the Adi Granth, granting him eternal
+   467→                  presence in Sikh scripture.
+   468→                </p>
+   469→              </div>
+   470→            </div>
+   471→
+   472→            <div className="sr-tl sr-tl--right">
+   473→              <div className="sr-tl__dot" />
+   474→              <div className="sr-tl__card" ref={tlRef(9)}>
+   475→                <span className="sr-tl__year">Circa 1520&ndash;28 CE</span>
+   476→                <h3 className="sr-tl__title">Mahasamadhi</h3>
+   477→                <p className="sr-tl__desc">
+   478→                  Attains conscious departure from the body in Varanasi.
+   479→                  His samadhi at Seer Govardhanpur becomes an
+   480→                  eternal pilgrimage site.
+   481→                </p>
+   482→              </div>
+   483→            </div>
+   484→          </div>
+   485→        </section>
+   486→
+   487→        {/* ════════════════════════════════════════════════════
+   488→            TEACHINGS
+   489→            ════════════════════════════════════════════════════ */}
+   490→        <section className="sr-teachings" aria-labelledby="teachings-heading">
+   491→          <div className="sr-section-label sr-fade" ref={chRef(7)}>
+   492→            <div className="sr-section-label__tag">Philosophy</div>
+   493→            <h2 id="teachings-heading" className="sr-section-label__title">
+   494→              Core Teachings
+   495→            </h2>
+   496→            <p className="sr-section-label__subtitle">
+   497→              The revolutionary spiritual philosophy that transformed millions.
+   498→            </p>
+   499→          </div>
+   500→
+   501→          <div className="sr-teachings__grid">
+   502→            {/* Teaching 1 */}
+   503→            <div className="sr-teach-card" ref={tcRef(0)}>
+   504→              <div className="sr-teach-card__icon">
+   505→                <i className="fa-solid fa-equals" />
+   506→              </div>
+   507→              <h3 className="sr-teach-card__title">Equality of All Beings</h3>
+   508→              <p className="sr-teach-card__text">
+   509→                Sant Ravidas Ji declared that every human being, regardless
+   510→                of caste, gender, or birth, has equal access to the divine.
+   511→                He condemned the caste system as a human invention that
+   512→                has no place in God&apos;s creation.
+   513→              </p>
+   514→              <div className="sr-teach-card__quote">
+   515→                &ldquo;God created all men alike. It is man who has
+   516→                created these distinctions.&rdquo;
+   517→              </div>
+   518→            </div>
+   519→
+   520→            {/* Teaching 2 */}
+   521→            <div className="sr-teach-card" ref={tcRef(1)}>
+   522→              <div className="sr-teach-card__icon">
+   523→                <i className="fa-solid fa-hand-holding-heart" />
+   524→              </div>
+   525→              <h3 className="sr-teach-card__title">Nam Simran</h3>
+   526→              <p className="sr-teach-card__text">
+   527→                The constant remembrance of God&apos;s name was the
+   528→                central practice Ravidas Ji prescribed. Not as a
+   529→                mechanical chant, but as an immersive, loving
+   530→                absorption in the divine presence that
+   531→                transforms the practitioner from within.
+   532→              </p>
+   533→              <div className="sr-teach-card__quote">
+   534→                &ldquo;Repeat the Name of the Lord with every
+   535→                breath, and your heart shall become His
+   536→                abode.&rdquo;
+   537→              </div>
+   538→            </div>
+   539→
+   540→            {/* Teaching 3 */}
+   541→            <div className="sr-teach-card" ref={tcRef(2)}>
+   542→              <div className="sr-teach-card__icon">
+   543→                <i className="fa-solid fa-infinity" />
+   544→              </div>
+   545→              <h3 className="sr-teach-card__title">Nirguna Bhakti</h3>
+   546→              <p className="sr-teach-card__text">
+   547→                He worshipped the formless, limitless God &mdash;
+   548→                not stone idols or ritual objects. His God is
+   549→                Satguru, the eternal truth that pervades all
+   550→                creation and resides within every heart,
+   551→                beyond the reach of rituals and dogma.
+   552→              </p>
+   553→              <div className="sr-teach-card__quote">
+   554→                &ldquo;I worship not the stone idol, for my
+   555→                Lord is beyond all form and
+   556→                description.&rdquo;
+   557→              </div>
+   558→            </div>
+   559→
+   560→            {/* Teaching 4 */}
+   561→            <div className="sr-teach-card" ref={tcRef(3)}>
+   562→              <div className="sr-teach-card__icon">
+   563→                <i className="fa-solid fa-scale-balanced" />
+   564→              </div>
+   565→              <h3 className="sr-teach-card__title">Social Justice</h3>
+   566→              <p className="sr-teach-card__text">
+   567→                Ravidas Ji was one of history&apos;s earliest advocates
+   568→                for social justice. He opposed the exploitation of
+   569→                the poor by the powerful, challenged the monopoly
+   570→                of Brahmins on spiritual knowledge, and demanded
+   571→                dignity and respect for all labour.
+   572→              </p>
+   573→              <div className="sr-teach-card__quote">
+   574→                &ldquo;One who considers himself superior to
+   575→                others is far from God.&rdquo;
+   576→              </div>
+   577→            </div>
+   578→
+   579→            {/* Teaching 5 */}
+   580→            <div className="sr-teach-card" ref={tcRef(4)}>
+   581→              <div className="sr-teach-card__icon">
+   582→                <i className="fa-solid fa-spa" />
+   583→              </div>
+   584→              <h3 className="sr-teach-card__title">Inner Purity</h3>
+   585→              <p className="sr-teach-card__text">
+   586→                He taught that true purity comes from within &mdash;
+   587→                from a heart filled with love, compassion, and
+   588→                devotion &mdash; not from external rituals,
+   589→                bathing in holy rivers, or wearing sacred
+   590→                threads. The soul&apos;s cleanliness is the
+   591→                only purity that matters.
+   592→              </p>
+   593→              <div className="sr-teach-card__quote">
+   594→                &ldquo;If the heart is impure, no amount of
+   595→                bathing in the Ganges will cleanse it.&rdquo;
+   596→              </div>
+   597→            </div>
+   598→
+   599→            {/* Teaching 6 */}
+   600→            <div className="sr-teach-card" ref={tcRef(5)}>
+   601→              <div className="sr-teach-card__icon">
+   602→                <i className="fa-solid fa-city" />
+   603→              </div>
+   604→              <h3 className="sr-teach-card__title">Begampura &mdash; The City Without Sorrow</h3>
+   605→              <p className="sr-teach-card__text">
+   606→                In one of his most celebrated compositions, Ravidas Ji
+   607→                envisioned <em>Begampura</em> &mdash; a utopian city
+   608→                where there is no suffering, no taxation, no
+   609→                fear, no caste, and no sorrow. It is a city of
+   610→                divine love that exists within the heart of
+   611→                every true devotee.
+   612→              </p>
+   613→              <div className="sr-teach-card__quote">
+   614→                &ldquo;Begampura &mdash; the city without sorrow.
+   615→                There is no pain or anxiety there, and no
+   616→                one holds authority over another.&rdquo;
+   617→              </div>
+   618→            </div>
+   619→          </div>
+   620→        </section>
+   621→
+   622→        {/* ════════════════════════════════════════════════════
+   623→            IMPORTANT EVENTS
+   624→            ════════════════════════════════════════════════════ */}
+   625→        <section className="sr-events" aria-labelledby="events-heading">
+   626→          <div className="sr-section-label sr-fade" ref={chRef(8)}>
+   627→            <div className="sr-section-label__tag">Landmark Moments</div>
+   628→            <h2 id="events-heading" className="sr-section-label__title">
+   629→              Important Events
+   630→            </h2>
+   631→            <p className="sr-section-label__subtitle">
+   632→              Pivotal moments that defined the legacy of Sant Ravidas Ji.
+   633→            </p>
+   634→          </div>
+   635→
+   636→          <div className="sr-events__grid">
+   637→            <div className="sr-event-card" ref={evRef(0)}>
+   638→              <div className="sr-event-card__num">1</div>
+   639→              <div className="sr-event-card__content">
+   640→                <h3 className="sr-event-card__title">
+   641→                  The Miraculous Feast of Kashi
+   642→                </h3>
+   643→                <p className="sr-event-card__desc">
+   644→                  A Brahmin priest invited Ravidas Ji to a feast but
+   645→                  served him in a separate vessel. When Ravidas sat
+   646→                  to eat, every other guest&apos;s food turned
+   647→                  to inedible substance, while his simple meal
+   648→                  remained pure &mdash; revealing that God
+   649→                  honours devotion, not caste.
+   650→                </p>
+   651→              </div>
+   652→            </div>
+   653→
+   654→            <div className="sr-event-card" ref={evRef(1)}>
+   655→              <div className="sr-event-card__num">2</div>
+   656→              <div className="sr-event-card__content">
+   657→                <h3 className="sr-event-card__title">
+   658→                  Queen Jhali&apos;s Pilgrimage to Kashi
+   659→                </h3>
+   660→                <p className="sr-event-card__desc">
+   661→                  The Rajput Queen of Chittor travelled from her
+   662→                  kingdom to Varanasi to accept Sant Ravidas Ji
+   663→                  as her spiritual preceptor. Her public devotion
+   664→                  to a saint from a so-called lower caste sent
+   665→                  shockwaves through medieval Indian society
+   666→                  and challenged the foundations of the
+   667→                  caste hierarchy.
+   668→                </p>
+   669→              </div>
+   670→            </div>
+   671→
+   672→            <div className="sr-event-card" ref={evRef(2)}>
+   673→              <div className="sr-event-card__num">3</div>
+   674→              <div className="sr-event-card__content">
+   675→                <h3 className="sr-event-card__title">
+   676→                  Summoned to the Court of Sikandar Lodi
+   677→                </h3>
+   678→                <p className="sr-event-card__desc">
+   679→                  Jealous Brahmin priests complained to the
+   680→                  ruler about Ravidas Ji&apos;s growing
+   681→                  influence. When summoned to the court,
+   682→                  he answered every accusation with such
+   683→                  profound wisdom that the Sultan himself
+   684→                  became a listener. The attempt to
+   685→                  suppress him became his greatest
+   686→                  triumph of public validation.
+   687→                </p>
+   688→              </div>
+   689→            </div>
+   690→
+   691→            <div className="sr-event-card" ref={evRef(3)}>
+   692→              <div className="sr-event-card__num">4</div>
+   693→              <div className="sr-event-card__content">
+   694→                <h3 className="sr-event-card__title">
+   695→                  The Divine Garment for Queen Jhali
+   696→                </h3>
+   697→                <p className="sr-event-card__desc">
+   698→                  When Queen Jhali requested a sacred
+   699→                  garment (a &ldquo;chadar&rdquo;) from her
+   700→                  Guru, Ravidas Ji sent one from Benares.
+   701→                  The legend says that when the King
+   702→                  attempted to touch it, his hand
+   703→                  burned, but the Queen could wear it
+   704→                  with bliss &mdash; a sign that the
+   705→                  saint&apos;s blessings were beyond
+   706→                  mortal authority.
+   707→                </p>
+   708→              </div>
+   709→            </div>
+   710→
+   711→            <div className="sr-event-card" ref={evRef(4)}>
+   712→              <div className="sr-event-card__num">5</div>
+   713→              <div className="sr-event-card__content">
+   714→                <h3 className="sr-event-card__title">
+   715→                  Enshrinement in the Guru Granth Sahib
+   716→                </h3>
+   717→                <p className="sr-event-card__desc">
+   718→                  In 1604 CE, Guru Arjan Dev Ji compiled the
+   719→                  Adi Granth and included 40 hymns composed
+   720→                  by Sant Ravidas Ji alongside the works of
+   721→                  the Sikh Gurus, Kabir, Namdev, and other
+   722→                  Bhakti saints. This unprecedented honour
+   723→                  cemented his place in the eternal
+   724→                  spiritual canon of Sikhism, ensuring
+   725→                  his words would be sung in gurdwaras
+   726→                  worldwide for centuries to come.
+   727→                </p>
+   728→              </div>
+   729→            </div>
+   730→
+   731→            <div className="sr-event-card" ref={evRef(5)}>
+   732→              <div className="sr-event-card__num">6</div>
+   733→              <div className="sr-event-card__content">
+   734→                <h3 className="sr-event-card__title">
+   735→                  The Construction of Janam Asthan Mandir
+   736→                </h3>
+   737→                <p className="sr-event-card__desc">
+   738→                  The Guru Ravidas Janam Asthan Mandir was
+   739→                  built at his birthplace in Seer
+   740→                  Govardhanpur, Varanasi. Today it is one
+   741→                  of the most visited pilgrimage sites in
+   742→                  North India. Every year, millions of
+   743→                  devotees celebrate Guru Ravidas
+   744→                  Jayanti here with grand processions,
+   745→                  devotional singing, and community
+   746→                  feasts.
+   747→                </p>
+   748→              </div>
+   749→            </div>
+   750→          </div>
+   751→        </section>
+   752→
+   753→        {/* ════════════════════════════════════════════════════
+   754→            LEGACY CLOSING
+   755→            ════════════════════════════════════════════════════ */}
+   756→        <section className="sr-legacy sr-fade" ref={chRef(9)}>
+   757→          <div className="sr-legacy__card">
+   758→            <h2 className="sr-legacy__heading">
+   759→              A Legacy That Transcends Time
+   760→            </h2>
+   761→            <p className="sr-legacy__text">
+   762→              Sant Ravidas Ji&apos;s life was not merely a story of
+   763→              personal spiritual attainment. It was a revolution of
+   764→              consciousness &mdash; a declaration that every human
+   765→              soul carries within it the same divine spark, regardless
+   766→              of the circumstances of birth. His hymns, preserved in
+   767→              the Guru Granth Sahib and sung across the world for
+   768→              over five centuries, continue to inspire millions to
+   769→              walk the path of love, equality, and devotion. He did
+   770→              not build temples of stone; he built a temple in the
+   771→              hearts of humanity.
+   772→            </p>
+   773→          </div>
+   774→        </section>
+   775→      </main>
+   776→    </Shell>
+   777→  );
+   778→}
